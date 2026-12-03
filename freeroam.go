@@ -3,9 +3,7 @@ package main
 import (
 	"cmp"
 	"encoding/json"
-	"errors"
 	"fmt"
-	"log"
 	"net/http"
 	"slices"
 	"strconv"
@@ -68,19 +66,19 @@ func whatIsIt(v any) string {
 	}
 }
 
-var ErrNotFound = errors.New("Nie znaleziono")
-var ErrEmptyName = errors.New("No name")
-var ErrAgeOutOfRAnge = errors.New("User age out of realistic range")
-var ErrDivByZero = errors.New("Divison by zero error")
+// var ErrNotFound = errors.New("Nie znaleziono")
+// var ErrEmptyName = errors.New("No name")
+// var ErrAgeOutOfRAnge = errors.New("User age out of realistic range")
+// var ErrDivByZero = errors.New("Divison by zero error")
 
-type ValidationError struct {
-	Field string
-	Value int
-}
+// type ValidationError struct {
+// 	Field string
+// 	Value int
+// }
 
-func (e *ValidationError) Error() string {
-	return fmt.Sprintf("Zle pole %s: %d", e.Field, e.Value)
-}
+// func (e *ValidationError) Error() string {
+// 	return fmt.Sprintf("Zle pole %s: %d", e.Field, e.Value)
+// }
 
 // type User struct {
 // 	ID   int
@@ -153,13 +151,13 @@ type Number interface {
 	~int | ~int64 | ~float64
 }
 
-func Sum[T Number](nums ...T) T {
-	var total T
-	for _, n := range nums {
-		total += n
-	}
-	return total
-}
+// func Sum[T Number](nums ...T) T {
+// 	var total T
+// 	for _, n := range nums {
+// 		total += n
+// 	}
+// 	return total
+// }
 
 func Contains[T comparable](s []T, x T) bool {
 	for _, v := range s {
@@ -358,72 +356,72 @@ func (s *server) deleteUser(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNoContent) // 204: sukces bez body
 }
 
-func main() {
+// func main() {
 
-	s := &server{users: NewStore[int, User]()}
+// s := &server{users: NewStore[int, User]()}
 
-	mux := http.NewServeMux()
-	mux.HandleFunc("GET /users", s.listUsers)
-	mux.HandleFunc("GET /users/{id}", s.getUser)
-	mux.HandleFunc("POST /users", s.createUser)
-	mux.HandleFunc("DELETE /users/{id}", s.deleteUser)
+// mux := http.NewServeMux()
+// mux.HandleFunc("GET /users", s.listUsers)
+// mux.HandleFunc("GET /users/{id}", s.getUser)
+// mux.HandleFunc("POST /users", s.createUser)
+// mux.HandleFunc("DELETE /users/{id}", s.deleteUser)
 
-	log.Println("serwer na http://localhost:8080")
-	log.Fatal(http.ListenAndServe(":8080", mux))
+// log.Println("serwer na http://localhost:8080")
+// log.Fatal(http.ListenAndServe(":8080", mux))
 
-	// mux := http.NewServeMux()
-	// mux.HandleFunc("GET /hello", hello)
+// mux := http.NewServeMux()
+// mux.HandleFunc("GET /hello", hello)
 
-	// log.Println("serwer na http://localhost:8080")
-	// log.Fatal(http.ListenAndServe(":8080", mux))
+// log.Println("serwer na http://localhost:8080")
+// log.Fatal(http.ListenAndServe(":8080", mux))
 
-	// 	u := User{ID: 1, Name: "Ala", Password: "tajne"}
+// 	u := User{ID: 1, Name: "Ala", Password: "tajne"}
 
-	// 	data, err := json.Marshal(u)
-	// 	if err != nil {
-	// 		log.Fatal(err)
-	// 	}
-	// 	fmt.Println(string(data))
-	// fmt.Println(Contains([]string{"a", "b"}, "b")) // true
-	// fmt.Println(Max("ala", "kot"))                 // kot
+// 	data, err := json.Marshal(u)
+// 	if err != nil {
+// 		log.Fatal(err)
+// 	}
+// 	fmt.Println(string(data))
+// fmt.Println(Contains([]string{"a", "b"}, "b")) // true
+// fmt.Println(Max("ala", "kot"))                 // kot
 
-	// fmt.Print(sum(3, 2, 3, 4))
-	// squared := applyToAll([]int{1, 2, 3, 4}, func(n int) int { return n * n })
-	// fmt.Println(squared)
+// fmt.Print(sum(3, 2, 3, 4))
+// squared := applyToAll([]int{1, 2, 3, 4}, func(n int) int { return n * n })
+// fmt.Println(squared)
 
-	// deferOrder()
+// deferOrder()
 
-	// if r, err := safeDivide(10, 2); err == nil {
-	// 	fmt.Println("10/2=", r)
-	// }
+// if r, err := safeDivide(10, 2); err == nil {
+// 	fmt.Println("10/2=", r)
+// }
 
-	// co_to := whatIsIt("siema")
-	// fmt.Println(co_to)
+// co_to := whatIsIt("siema")
+// fmt.Println(co_to)
 
-	// _, err := findUser(5)
-	// fmt.Println(err)
+// _, err := findUser(5)
+// fmt.Println(err)
 
-	// err := validateUser(User{Name: "", Age: 200})
-	// fmt.Println(err)
+// err := validateUser(User{Name: "", Age: 200})
+// fmt.Println(err)
 
-	// pal := isPalindorme("kajak")
-	// fmt.Println(pal)
+// pal := isPalindorme("kajak")
+// fmt.Println(pal)
 
-	// sem := make(chan struct{}, 3)
-	// var wg sync.WaitGroup
+// sem := make(chan struct{}, 3)
+// var wg sync.WaitGroup
 
-	// for i := 1; i <= 10; i++ {
-	// 	wg.Add(1)
-	// 	go func(id int) {
-	// 		defer wg.Done()
+// for i := 1; i <= 10; i++ {
+// 	wg.Add(1)
+// 	go func(id int) {
+// 		defer wg.Done()
 
-	// 		sem <- struct{}{}
-	// 		defer func() { <-sem }()
+// 		sem <- struct{}{}
+// 		defer func() { <-sem }()
 
-	// 		fmt.Println("start", id)
-	// 		time.Sleep(time.Second)
-	// 		fmt.Println("koniec", id)
-	// 	}(i)
-	// }
-	// wg.Wait()
-}
+// 		fmt.Println("start", id)
+// 		time.Sleep(time.Second)
+// 		fmt.Println("koniec", id)
+// 	}(i)
+// }
+// wg.Wait()
+// }

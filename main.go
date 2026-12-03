@@ -94,6 +94,14 @@ func sqrt(n float64) (float64, error) {
 	}
 }
 
+func Sum[T Number](nums ...T) T {
+	var total T
+	for _, n := range nums {
+		total += n
+	}
+	return total
+}
+
 func main() {
 	fmt.Println("HelloWorld!")
 
@@ -432,12 +440,12 @@ func main() {
 
 	// TEst sqrt
 
-	result, err := sqrt(-1)
+	// result, err := sqrt(-1)
 
-	if err == nil {
-		fmt.Println(result)
-	} else {
-		fmt.Println(err)
-	}
+	// if err == nil {
+	// 	fmt.Println(result)
+	// } else {
+	// 	fmt.Println(err)
+	// }
 
 }
